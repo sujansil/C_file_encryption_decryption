@@ -1,28 +1,13 @@
-# File Encrypter Decrypter🔐
-This is a terminal based file encryptor decryptor. Takes input directly from terminal for any .txt file.
+# File encoder and decoder in C
 
-## Features 
-1. **Encryption** : The input of the user is encrypted by shifting the ASCII value by 3.
-2. **Decryption** : Take the encrypted file (or any file) and decrease the ASCII value by 3.
-3. **Command** : The user can directly give the command `-e` for Encryption and `-d` for decryption on the terminal itself.
-4. **Text File** : Again the user can directly input the text file in the command line. 
+This was my first project that took a mode and filename from command-line arguments. It reads a file one character at a time and applies a three-character shift.
 
-## How to use
-After compiling the code user need to enter :
-
-For Encryption - 
-```bash
-./cypher -e <the text file>
+```sh
+gcc -Wall -Wextra -o cypher cypher.c
+./cypher -e sample.txt
+./cypher -d sample.txt
 ```
 
-For Decryption - 
-```bash
-./cypher -d <the text file>
-```
+The program writes `dest.txt`, deletes the input file, then renames the temporary file to the original filename. Try it on a copy of a text file: a failed write, delete or rename can leave you without the original. The shift logic also has limited character handling and is not suitable for arbitrary binary data.
 
-## Tools Used 
-1. C
-
-## Personal Note 
-This is my first project where i actually wrote something inside the `int main()` and directly used terminal to take input.
-
+This is a text transformation exercise, not encryption for private files. There is no key, and anyone can reverse the shift.
